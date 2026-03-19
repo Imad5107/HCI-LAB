@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UET Mardan CMS | High-Fidelity Prototype</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+
+    <style>
+      :root {
+        --primary: #206aca;
+        --primary-light: #eef4ff;
+        --white: #ffffff;
+        --text-dark: #1e293b;
+        --text-muted: #64748b;
+        --border: #e2e8f0;
+        --success: #10b981;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f8fafc;
+        color: var(--text-dark);
+      }
+
+      /* ─── SIDEBAR ─── */
+      .sidebar {
+        height: 100vh;
+        width: 260px;
+        position: fixed;
+        background: var(--white);
+        border-right: 1px solid var(--border);
+        padding: 30px 20px;
+        z-index: 100;
+      }
+
+      .brand {
+        font-weight: 800;
+        color: var(--primary);
+        font-size: 20px;
+        margin-bottom: 40px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .nav-link-custom {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 15px;
+        color: var(--text-muted);
+        font-weight: 500;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-bottom: 5px;
+        transition: 0.2s;
+        text-decoration: none !important;
+      }
+
+      .nav-link-custom:hover,
+      .nav-link-custom.active {
+        background: var(--primary-light);
+        color: var(--primary);
+      }
+
+      /* ─── MAIN CONTENT ─── */
+      .main-wrapper {
+        margin-left: 260px;
+        padding: 40px;
+      }
+
+      .tab-content {
+        display: none;
+      }
+      .tab-content.active {
+        display: block;
+      }
+
+      .section-header {
+        margin-bottom: 30px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 15px;
+      }
+
+      /* ─── CARDS & TABLES ─── */
+      .card-custom {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 24px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+      }
+
+      .table thead th {
+        background: var(--primary-light);
+        color: var(--primary);
+        border: none;
+        font-size: 13px;
+        text-transform: uppercase;
+      }
+
+      .badge-uet {
+        background: var(--primary-light);
+        color: var(--primary);
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 11px;
+      }
+
+      .btn-uet {
+        background: var(--primary);
+        color: white;
+        border-radius: 6px;
+        font-weight: 600;
+        padding: 10px 24px;
+        border: none;
+      }
+
+      .btn-uet:hover {
+        background: #164e91;
+        color: white;
+      }
+
+      /* Progress Bar for Attendance */
+      .progress {
+        height: 8px;
+        border-radius: 10px;
+        background: #edf2f7;
+      }
+      .progress-bar {
+        background: var(--primary);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar">
+      <div class="brand"><i class="fas fa-university"></i> UET MARDAN</div>
+      <a class="nav-link-custom active" onclick="showTab('home')">
+        <i class="fas fa-th-large"></i> Home Screen
+      </a>
+      <a class="nav-link-custom" onclick="showTab('registration')">
+        <i class="fas fa-edit"></i> Course Registration
+      </a>
+      <a class="nav-link-custom" onclick="showTab('performance')">
+        <i class="fas fa-chart-line"></i> Course Performance
+      </a>
+      <a class="nav-link-custom" onclick="showTab('attendance')">
+        <i class="fas fa-calendar-check"></i> Attendance
+      </a>
+      <hr />
+      <div class="mt-4 px-3">
+        <small class="text-muted d-block">STUDENT ID</small>
+        <strong style="font-size: 14px">22-CS-123</strong>
+      </div>
+    </div>
+
+    <div class="main-wrapper">
+      <div id="home" class="tab-content active">
+        <div class="section-header">
+          <h2>Welcome, Imad Ali</h2>
+          <p class="text-muted">Academic Session: Spring 2026</p>
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+            <div class="card-custom">
+              <h6>Current CGPA</h6>
+              <h2 class="text-primary font-weight-bold">3.85</h2>
+              <small class="text-success"
+                ><i class="fas fa-arrow-up"></i> Improved from last sem</small
+              >
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card-custom">
+              <h6>Completed Credits</h6>
+              <h2 class="text-primary font-weight-bold">94 / 132</h2>
+              <div class="progress mt-2">
+                <div class="progress-bar" style="width: 70%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card-custom">
+              <h6>Upcoming Deadline</h6>
+              <h6 class="mb-0">Quiz #3: ML</h6>
+              <small class="text-danger">Due: Tomorrow, 10:00 AM</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="registration" class="tab-content">
+        <div class="section-header">
+          <h2>Course Registration</h2>
+          <p class="text-muted">Select courses for the upcoming 6th Semester</p>
+        </div>
+        <div class="card-custom">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Select</th>
+                <th>Code</th>
+                <th>Course Title</th>
+                <th>Cr. Hrs</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" checked /></td>
+                <td>CS-301</td>
+                <td>Artificial Intelligence</td>
+                <td>3-1</td>
+                <td>Core</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td>CS-305</td>
+                <td>Compiler Construction</td>
+                <td>3-0</td>
+                <td>Core</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" /></td>
+                <td>MG-101</td>
+                <td>Entrepreneurship</td>
+                <td>2-0</td>
+                <td>Elective</td>
+              </tr>
+            </tbody>
+          </table>
+          <button class="btn btn-uet mt-3">Submit Registration</button>
+        </div>
+      </div>
+
+      <div id="performance" class="tab-content">
+        <div class="section-header">
+          <h2>Academic Performance</h2>
+          <p class="text-muted">Detailed breakdown of marks for Spring 2026</p>
+        </div>
+        <div class="card-custom">
+          <h5 class="mb-4 text-primary">Web Engineering (CS-312)</h5>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Assessment</th>
+                <th>Weightage</th>
+                <th>Total Marks</th>
+                <th>Obtained</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Assignment #1</td>
+                <td>5%</td>
+                <td>10</td>
+                <td>09</td>
+              </tr>
+              <tr>
+                <td>Quiz #1</td>
+                <td>5%</td>
+                <td>10</td>
+                <td>08</td>
+              </tr>
+              <tr>
+                <td>Midterm Exam</td>
+                <td>30%</td>
+                <td>30</td>
+                <td>26</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="p-3 bg-light rounded text-right">
+            <strong
+              >Current Aggregate: <span class="text-primary">86%</span></strong
+            >
+          </div>
+        </div>
+      </div>
+
+      <div id="attendance" class="tab-content">
+        <div class="section-header">
+          <h2>Attendance Record</h2>
+          <p class="text-muted">
+            Track your presence in all registered courses
+          </p>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <div
+              class="card-custom d-flex justify-content-between align-items-center"
+            >
+              <div>
+                <h6 class="mb-1">Software Engineering</h6>
+                <small class="text-muted">Total Classes: 32</small>
+              </div>
+              <div class="text-right">
+                <span class="badge-uet">92%</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div
+              class="card-custom d-flex justify-content-between align-items-center"
+            >
+              <div>
+                <h6 class="mb-1">Numerical Computing</h6>
+                <small class="text-muted">Total Classes: 28</small>
+              </div>
+              <div class="text-right">
+                <span class="badge-uet">78%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="alert alert-info">
+          <i class="fas fa-info-circle mr-2"></i> Note: Attendance below 75%
+          will result in a shortage in the final exam.
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function showTab(tabId) {
+        // Hide all tabs
+        document.querySelectorAll(".tab-content").forEach((tab) => {
+          tab.classList.remove("active");
+        });
+        // Deactivate all links
+        document.querySelectorAll(".nav-link-custom").forEach((link) => {
+          link.classList.remove("active");
+        });
+        // Show selected tab
+        document.getElementById(tabId).classList.add("active");
+        // Activate clicked link
+        event.currentTarget.classList.add("active");
+      }
+    </script>
+  </body>
+</html>
